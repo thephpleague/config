@@ -4,6 +4,10 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 
 ## [Unreleased][unreleased]
 
+### Fixed
+
+- `Configuration::get()` now throws `UnknownOptionException` for a missing nested key (such as `foo.missing`) instead of leaking the underlying `dflydev/dot-access-data` exception.
+
 ## [1.2.0] - 2022-12-11
 
 ### Changed
