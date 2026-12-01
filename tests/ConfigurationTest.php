@@ -99,6 +99,16 @@ final class ConfigurationTest extends TestCase
         (new Configuration())->get('does-not-exist');
     }
 
+    public function testGetNonExistentNestedPath(): void
+    {
+        $this->expectException(UnknownOptionException::class);
+        $this->expectExceptionMessageMatches('/does-not-exist/');
+
+        $config = new Configuration(['foo' => Expect::structure(['bar' => Expect::int(42)])]);
+
+        $config->get('foo.does-not-exist');
+    }
+
     public function testGetWhenSchemaValidationFails(): void
     {
         $config = new Configuration();
